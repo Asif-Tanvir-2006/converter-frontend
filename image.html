@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>convert.images</title>
+    <style>
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background-color: #83a598;
+            color: #282828;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-size: 1.5rem;
+        }
+
+        .btn:hover {
+            background-color: #689d6a;
+        }
+
+        #chosenFiles {
+            font-size: 1.5rem;
+            margin-left: 15px;
+            color: #b8bb26;
+            overflow-x: auto;
+            white-space: nowrap;
+            max-width: 70%;
+        }
+
+        #result {
+            margin: 20px;
+            background: #504945;
+            padding: 20px;
+            visibility: hidden;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            overflow-y: auto;
+            max-height: 30vh;
+        }
+
+        a.downloadLink {
+            color: #fabd2f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mainBox">
+        <div class="subBox">
+            <div class="heading">
+                <div id="icon" style="position: absolute; left: -10px; color: #83a598; font-size: 6rem; top: 10px;">󱨀</div>
+                convert.images
+            </div>
+            <div class="sub1">
+
+                <!-- Choose images -->
+                <div id="vct">
+                    <div id="icon" style="font-size: 3rem; padding-right: 25px; color: #fabd2f;">󰉔</div>
+                    <label for="fileInput" class="hvr">Choose Image(s)</label>
+                    <input type="file" id="fileInput" multiple accept="image/*">
+                </div>
+
+                <!-- Show chosen files -->
+                <div id="vct" class="wrapper_chosen">
+                    <div id="icon" style="font-size: 3rem; padding-right: 25px; color: #8ec07c;">
+                        󰄼 <span style="font-size: 2.5rem;">Chosen Image(s): </span>
+                    </div>
+                    <div id="chosenFiles" class="chosen-files" style="font-family: ic;">NONE</div>
+                </div>
+
+                <!-- Format selector -->
+                <div id="vct">
+                    <div id="icon" style="font-size: 2.8rem; padding-right: 25px; color: #d3869b;"></div>
+                    <span style="padding-left: 5px;">Convert to </span>
+                    <span id="dropdown">
+                        <select name="formats" id="fmt" style="all: unset">
+                            <option value="png">[PNG]</option>
+                            <option value="jpg">[JPG]</option>
+                            <option value="jpeg">[JPEG]</option>
+                            <option value="webp">[WEBP]</option>
+                            <option value="bmp">[BMP]</option>
+                            <option value="tiff">[TIFF]</option>
+                        </select>
+                    </span>
+                </div>
+
+                <!-- Convert button -->
+                <div id="vct">
+                    <div id="icon" style="font-size: 2.8rem; padding-right: 25px; color: #ee5443;"></div>
+                    <button onclick="upload()" style="all:unset" class="hvr">Convert & Download</button>
+                </div>
+
+                <!-- Results -->
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const chosenFiles = document.getElementById("chosenFiles");
+        const resultBox = document.getElementById("result");
+
+        fileInput.addEventListener("change", () => {
+            if (fileInput.files.length > 0) {
+                chosenFiles.innerHTML = Array.from(fileInput.files)
+                    .map(f => `<span style='font-family:ic; color:#83a598; margin-right:10px;'>${f.name}</span>`)
+                    .join("|");
+            } else {
+                chosenFiles.innerText = "NONE";
+            }
+        });
+
+        async function upload() {
+            const files = fileInput.files;
+            const format = document.getElementById("fmt").value;
+            const str = document.getElementById("chosenFiles").innerText;
+
+            if (str == "NONE") {
+                alert("Please choose at least one file!");
+                return;
+            }
+
+            const formData = new FormData();
+            for (let file of files) {
+                formData.append("files", file);
+            }
+            formData.append("format", format);
+
+            resultBox.style.visibility = "visible";
+            resultBox.innerHTML = "Converting... Please wait ⏳";
+
+            try {
+                let res = await fetch("https://converter-backend-6uhy.onrender.com/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                let data = await res.json();
+
+                if (data.zip_url) {
+                    let html = "";
+                    html += `<a class="downloadLink" href="https://converter-backend-6uhy.onrender.com${data.zip_url}" download>
+                                ⬇ Download All as ZIP
+                             </a>`;
+                    html += "<br><br><b>Converted Files:</b><ul>";
+                    data.files.forEach(f => {
+                        html += `<ul class="items">${f}</ul>`;
+                    });
+
+                    resultBox.innerHTML = html;
+                } else {
+                    resultBox.innerHTML = "<span style='color:#fb4934;'>Error: " + data.error + "</span>";
+                }
+            } catch (err) {
+                resultBox.innerHTML = "<span style='color:#fb4934;'>Server error</span>";
+            }
+        }
+    </script>
+</body>
+</html>

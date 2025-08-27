@@ -1,0 +1,136 @@
+@font-face {
+    font-family: fa;
+    src: url(fa.ttf);
+}
+
+@font-face {
+    font-family: ic;
+    src: url(FiraCodeNerdFont-Regular.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: fa;
+    color: #d5c4a1;
+}
+*:hover{
+    cursor: default;
+}
+
+.mainBox {
+    background-color: #282828;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.subBox {
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.heading {
+    margin-top: 30px;
+    font-size: 6rem;
+    padding-left: 100px;
+    position: relative;
+    /* max-height: 15vh; */
+    /* min-height: 15vh; */
+
+}
+
+.sub1 {
+    /* 30
+    96
+
+    30 */
+    min-width: 80%;
+    min-height: calc(100vh - 250px);
+    max-height: calc(100vh - 250px);
+    display: flex;
+    flex-direction: column;
+    border: 6px solid #d5c4a1;
+    /* gap: 10px; */
+    /* padding-left: 5vw; */
+}
+
+#vct {
+    /* padding: 30px; */
+    /* flex-direction: row; */
+    padding: 30px;
+    position: relative;
+    font-size: 2.5rem;
+
+}
+
+#icon {
+    all: unset;
+    font-family: ic;
+}
+
+#fmt #icon {
+    font-family: ic !important;
+}
+
+a {
+    all: unset;
+
+}
+
+a:hover {
+    cursor: pointer !important;
+}
+
+#dropdown {
+    font-family: ic;
+    font-size: 2.5rem;
+    font-weight: bolder;
+    text-align: center;
+}
+#dropdown:hover{
+    cursor: pointer;
+}
+#chosenFiles{
+    font-family: ic !important;
+    /* font-size: 2.5rem !important; */
+}
+.chosen-files {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;      /* horizontal scroll */
+  white-space: nowrap;   /* keep names in one line */
+  max-width: 60%;        /* adjust based on layout */
+  padding: 13px;
+  border: 2px solid #504945;
+  border-radius: 8px;
+  background: #3c3836;
+  font-family: ic !important;
+  font-size: 1rem !important;
+  max-width: 50vw !important;
+}
+
+.chosen-files::-webkit-scrollbar {
+  height: 8px;            /* slim scrollbar */
+}
+.chosen-files::-webkit-scrollbar-thumb {
+  background: #665c54;
+  border-radius: 4px;
+}
+.wrapper_chosen{
+    display: flex;
+}
+.items{
+    font-family: ic;
+    /* padding-left: 5px; */
+}
+.hvr:hover{
+    cursor: pointer !important;
+}
